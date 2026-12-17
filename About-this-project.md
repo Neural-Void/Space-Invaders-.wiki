@@ -1,6 +1,7 @@
 Welcome to the Space Invaders wiki!
 hi this game is developed by four of us:
-Nabin Adhikari (Neural-Void)
-Eliyah Shah (eliyahshah6-ops)
-Liban Mahamud (Lzwtho)
-Manoj Yadav (yadavmanozz49-commits)
+***
+1. Nabin Adhikari (Neural-Void)
+2. Eliyah Shah (eliyahshah6-ops)
+3. Liban Mahamud (Lzwtho)
+4. Manoj Yadav (yadavmanozz49-commits)
