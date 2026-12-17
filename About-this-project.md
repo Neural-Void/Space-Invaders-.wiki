@@ -1,6 +1,8 @@
 Welcome to the Space Invaders wiki!
-hi this game is developed by four of us:
+
 ***
+
+Hi, this game is developed by four of us:
 1. Nabin Adhikari (Neural-Void)
 2. Eliyah Shah (eliyahshah6-ops)
 3. Liban Mahamud (Lzwtho)
