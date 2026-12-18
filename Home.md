@@ -17,6 +17,8 @@ Eliyah - (Additional team member) MysteryShip bonus feature (`alien.py`) and int
 
 
 
+
+
 MysteryShip Design & Decisions (22526154)
 
 - Kept MysteryShip in alien.py as its own Pygame Sprite subclass so loading the image, moving across the screen, and removing it off screen stay self contained instead of crowding main.py or group's files.
