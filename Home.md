@@ -2,8 +2,10 @@ Welcome to the Space Invaders wiki!
 
 
 
-This project is a Python/Pygame recreation of Space Invaders for COM4008 Programming Concepts (CW1).
+This project is a Python/Pygame recreation of Space Invaders for COM4008 Programming Concepts CW1.
 Repo: https://github.com/Neural-Void/Space-Invaders-.git
+
+
 
 Team Allocation
 
@@ -25,7 +27,10 @@ MysteryShip Design & Decisions (22526154)
 - Placed the spawn at y = 40 so it flies across the clear lane above the main alien formation.
 - Used pygame.sprite.GroupSingle() - (a new spawn takes/replaces that slot) -  (self.mystery_ship_group) in game.py so only one mystery ship is active at a time.
 
+
+
 Implementation
+
 
 (alien.py) - MysteryShip.__init__ loads Graphics/mystery.png (capital 'G' to match the repo folder) and picks either the left edge (x = self.offset/2, speed = 3) or right edge (x = self.screen_width + self.offset - width, speed = -3) at y = 40. update() shifts rect.x by self.speed and calls self.kill() once past either edge.
 
@@ -33,7 +38,10 @@ Implementation
 
 (game.py) - create_mystery_ship() adds a MysteryShip to self.mystery_ship_group. check_for_collisions() checks pygame.sprite.spritecollide (laser_sprite, self.mystery_ship_group, True) and calls laser_sprite.kill() so the laser doesn't keep travelling upward into shields or aliens. 'reset()' empties self.mystery_ship_group so no ship carries over into a new round.
 
+
+
 Issues, fixes and testing
+
 
 Issue 2 - MysteryShip: kill() - Checked left/right edge spawns at y = 40 ('speed = 3' / '-3' ) and confirmed ships are removed via self.kill() past screen bounds so they do not sit off screen or update unnecessarily.
 
@@ -43,7 +51,10 @@ Issue 4 - Asset path checking for mystery.png across all - Checked Graphics/myst
 
 Issue 5 - Spelling error Mystery and indent - Fixed self.myster_ship_group typo to self.mystery_ship_group in game.py (`__init__', 'create_mystery_ship'(), 'check_for_collisions'(), 'reset'()') to prevent an AttributeError against main.py. Fixed the MYSTERYSHIP timer reset indent inside the if block in main.py. Cross checked every collision, reset, update, and draw point and confirmed no AttributeError.
 
+
+
 Limitations & Evidence
+
 
 - Manual playtesting only (no formal commit history, edits all made throughout but documented too late)
 - MysteryShip commits (18 Dec 2026, eliyahshah6-ops):
