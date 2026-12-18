@@ -8,8 +8,11 @@ Repo: https://github.com/Neural-Void/Space-Invaders-.git
 Team Allocation
 
 Nabin - Player (spaceship, continuous shooting, lives, player laser collisions)
+
 Liban - Aliens (three alien types, speed increase)
+
 Manoj - Barriers (barriers that diminish when hit by player or alien lasers)
+
 Eliyah - (Additional team member) MysteryShip bonus feature (`alien.py`) and integration into game.py and main.py
 
 
@@ -28,7 +31,7 @@ Implementation
 
 (game.py) - create_mystery_ship() adds a MysteryShip to self.mystery_ship_group. check_for_collisions() checks pygame.sprite.spritecollide(laser_sprite, self.mystery_ship_group, True) and calls laser_sprite.kill() so the laser doesn't keep travelling upward into shields or aliens. `reset()` empties self.mystery_ship_group so no ship carries over into a new round.
 
-Issues, Fixes & Testing
+Issues, fixes and testing
 
 Issue 2 - MysteryShip: kill() - Checked left/right edge spawns at y = 40 (`speed = 3` / `-3`) and confirmed ships are removed via self.kill() past screen bounds so they do not sit off screen or update unnecessarily.
 
