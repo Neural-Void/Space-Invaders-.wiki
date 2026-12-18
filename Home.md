@@ -35,7 +35,7 @@ Implementation
 
 Issues, fixes and testing
 
-Issue 2 - MysteryShip: kill() - Checked left/right edge spawns at y = 40 (`speed = 3` / '-3' ) and confirmed ships are removed via self.kill() past screen bounds so they do not sit off screen or update unnecessarily.
+Issue 2 - MysteryShip: kill() - Checked left/right edge spawns at y = 40 ('speed = 3' / '-3' ) and confirmed ships are removed via self.kill() past screen bounds so they do not sit off screen or update unnecessarily.
 
 Issue 3 - Laser hit and game reset - Confirmed player laser collision removes both the mystery ship and the laser and `reset()` clears any active ship on restart.
 
