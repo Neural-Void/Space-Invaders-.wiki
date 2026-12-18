@@ -1,26 +1,48 @@
-Welcome to the Space-Invaders- wiki!
-
-***
-
-This project is a Python-based recreation of the classic Space Invaders arcade game, developed using the Pygame library.
+Welcome to the Space Invaders wiki!
 
 
 
+This project is a Python/Pygame recreation of Space Invaders for COM4008 Programming Concepts (CW1).
+Repo: https://github.com/Neural-Void/Space-Invaders-.git
 
-Eliyah:
+Team Allocation
 
-Here is my documentation of the MysteryShip feature, whilst the wider game covers the player ship, the alien formation, obstacles and the main game loop, my part focused on adding the mystery ship and adding it into the game so it spawns, moves, gets hit and resets accordingly.
+Nabin - Player (spaceship, continuous shooting, lives, player laser collisions)
+Liban - Aliens (three alien types, speed increase)
+Manoj - Barriers (barriers that diminish when hit by player or alien lasers)
+Eliyah - (Additional team member) MysteryShip bonus feature (`alien.py`) and integration into game.py and main.py
 
-Main functions
 
-(alien.py) Spawning + Movement - Graphics/mystery.png starts at y = 40 along the top lane and picks either the left edge ( x = 0 , speed 3 ) or right edge (screen_width - width, speed -3 ). Each frame update() moves it across and initiates self.kill() once it goes past right or left edge.
 
-(main.py) Timing + Main loop - MysteryShip timer event triggers every 4000-8000 milliseconds (4-8 seconds) whilst game.run is active, spawning a new ship and setting the random timer interval. It updates and draws during the main loop alongside the rest of the game.
+MysteryShip Design & Decisions (22526154)
 
-(game.py) Collisions + Reset - create_mystery_ship() puts a new MysteryShip into self.mystery_ship_group (a GroupSingle group), which only keeps one ship at a time so a new spawn takes that slot. While the game's running, check_for_collisions() checks if my laser hits it. When pygame.sprite.spritecollide(..., True) goes off it takes the ship out, and laser_sprite.kill() kills the laser so it doesn't keep going up into obstacles or aliens. When I restart, reset() runs self.mystery_ship_group.empty() so the group is clear for a fresh game.
+- Kept MysteryShip in alien.py as its own Pygame Sprite subclass so loading the image, moving across the screen, and removing it off screen stay self contained instead of crowding main.py or group's files.
+- Placed the spawn at y = 40 so it flies across the clear lane above the main alien formation.
+- Used pygame.sprite.GroupSingle() - (a new spawn takes/replaces that slot) - (`self.mystery_ship_group`) in game.py so only one mystery ship is active at a time.
 
-Some testing and checks
+Implementation
 
-Edge spawns and exit: We checked that the ship starts on either side at y = 40, crosses neatly at the top of the screen and removed itself cleanly with self.kill() when missed.
-Laser hits and restarts: We tested shooting the mystery ship so the ship and laser disappeared and then restarted the game to confirm no old mystery ship stayed on screen.
-Asset path check: We checked that Graphics/mystery.png matched the folder casing in the project so the image loading didn't fail across the operating system.
+(alien.py) - MysteryShip.__init__ loads Graphics/mystery.png (capital `G` to match the repo folder) and picks either the left edge (`x = self.offset/2`, `speed = 3`) or right edge (`x = self.screen_width + self.offset - width`, `speed = -3`) at y = 40. update() shifts rect.x by self.speed and calls self.kill() once past either edge.
+
+(main.py) - MYSTERYSHIP = pygame.USEREVENT + 1 starts on a random 4000–8000 ms timer (4 - 8 seconds). When event.type == MYSTERYSHIP and game.run, it calls game.create_mystery_ship() and resets the timer inside the if block. Updates and draws game.mystery_ship_group in the main loop.
+
+(game.py) - create_mystery_ship() adds a MysteryShip to self.mystery_ship_group. check_for_collisions() checks pygame.sprite.spritecollide(laser_sprite, self.mystery_ship_group, True) and calls laser_sprite.kill() so the laser doesn't keep travelling upward into shields or aliens. `reset()` empties self.mystery_ship_group so no ship carries over into a new round.
+
+Issues, Fixes & Testing
+
+Issue 2 - MysteryShip: kill() - Checked left/right edge spawns at y = 40 (`speed = 3` / `-3`) and confirmed ships are removed via self.kill() past screen bounds so they do not sit off screen or update unnecessarily.
+
+Issue 3 - Laser hit and game reset - Confirmed player laser collision removes both the mystery ship and the laser and `reset()` clears any active ship on restart.
+
+Issue 4 - Asset path checking for mystery.png across all - Checked Graphics/mystery.png casing against the repository folder to avoid case sensitive file-not-found errors.
+
+Issue 5 - Spelling error Mystery and indent - Fixed self.myster_ship_group typo to self.mystery_ship_group in game.py (`__init__', 'create_mystery_ship'(), 'check_for_collisions'(), 'reset'()') to prevent an AttributeError against main.py. Fixed the MYSTERYSHIP timer reset indent inside the if block in main.py. Cross checked every collision, reset, update, and draw point and confirmed no AttributeError.
+
+Limitations & Evidence
+
+- Manual playtesting only (no formal commit history, edits all made throughout but documented too late)
+- MysteryShip commits (18 Dec 2026, eliyahshah6-ops):
+  - alien.py: a85fda
+  - main.py: 49dd85
+  - game.py: 885c4ad
+Follow up commit: MysteryShip notes, group name fix, and checks
