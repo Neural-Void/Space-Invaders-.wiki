@@ -9,6 +9,7 @@ This project is a Python-based recreation of the classic Space Invaders arcade g
 
 
 Eliyah:
+
 Here is my documentation of the MysteryShip feature, whilst the wider game covers the player ship, the alien formation, obstacles and the main game loop, my part focused on adding the mystery ship and adding it into the game so it spawns, moves, gets hit and resets accordingly. 
 
 Main functions
